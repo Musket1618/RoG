@@ -12,6 +12,7 @@ public class GameMgr : MonoBehaviour
     public bool BackButtonPressed;
     public bool isInside;
     public bool isOutside;
+    public ChangeEvents ChangeEvents;
     private State _state;
 
 
@@ -29,7 +30,14 @@ public class GameMgr : MonoBehaviour
 
     private void Update()
     {
-
+       if(ChangeEvents.isportraitRed && isRed || ChangeEvents.isportraitGrey && isGrey)
+        {
+            isPass = true;
+        }
+       else
+        {
+            isPass = false;
+        }
     }
     public void ChangeState(State state)
     {

@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class ChangeEvents : MonoBehaviour
 {
-    [SerializeField] public bool isportraitRed;
-    [SerializeField] public bool isportraitGrey;
+    public bool isportraitRed;
+    public bool isportraitGrey;
     public GameObject redPortrait;
     public GameObject greyPortrait;
     public GameObject redSoldier;

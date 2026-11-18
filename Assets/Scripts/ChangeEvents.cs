@@ -12,10 +12,25 @@ public class ChangeEvents : MonoBehaviour
     public GameObject greySoldier;
     public GameObject Outside;
     public GameObject Inside;
+    public GameObject OutsideUI;
+    public GameObject InsideUI;
     // Start is called before the first frame update
     void Update()
     {
-        
+        if(GameMgr.I.isInside)
+        {
+            InsideUI.SetActive(true);
+            OutsideUI.SetActive(false);
+            Inside.SetActive(true);
+            Outside.SetActive(false);
+        }  
+        else if(GameMgr.I.isOutside)
+        {
+            InsideUI.SetActive(false);
+            OutsideUI.SetActive(true);
+            Inside.SetActive(false);
+            Outside.SetActive(true);
+        }
     }
 
 
@@ -49,9 +64,7 @@ public class ChangeEvents : MonoBehaviour
     }
     public void DoorCheck()
     {
-        Inside.SetActive(false);
-        Outside.SetActive(true);
-        Debug.Log("Checked");
+        GameMgr.I.ChangeState(GameMgr.State.Outside);
         if (GameMgr.I.isRed)
         {
             redSoldier.SetActive(true);
@@ -62,5 +75,9 @@ public class ChangeEvents : MonoBehaviour
             redSoldier.SetActive(false);
             greySoldier.SetActive(true);
         }
+    }
+    public void Back()
+    {
+        GameMgr.I.ChangeState(GameMgr.State.Inside);
     }
 }

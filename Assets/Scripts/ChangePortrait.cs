@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class ChangePortrait : MonoBehaviour
 {
+    [SerializeField] public bool isportraitRed;
+    [SerializeField] public bool isportraitGrey;
+    public GameObject redPortrait;
+    public GameObject greyPortrait;
     // Start is called before the first frame update
     void Update()
     {
@@ -13,15 +17,19 @@ public class ChangePortrait : MonoBehaviour
 
     public void SwitchPortrait()
     {
-        if(GameMgr.I.isRed)
+        if(isportraitRed)
         {
-            GameMgr.I.isRed = false;
-            GameMgr.I.isGrey = true;
+            redPortrait.SetActive(false);
+            greyPortrait.SetActive(true);
+            isportraitRed = false;
+            isportraitGrey = true;
         }
         else
         {
-            GameMgr.I.isGrey = false;
-            GameMgr.I.isRed = true;
+            redPortrait.SetActive(true);
+            greyPortrait.SetActive(false);
+            isportraitRed = true;
+            isportraitGrey = false;
         }
     }
 }

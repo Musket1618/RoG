@@ -41,3 +41,12 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 124382839
+    locked: 0
+  - name: Door
+    uniqueID: 2518965219
+    locked: 0
+  - name: Portrait
+    uniqueID: 181671801
+    locked: 0

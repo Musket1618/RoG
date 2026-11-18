@@ -47,6 +47,9 @@ TagManager:
   - name: Door
     uniqueID: 2518965219
     locked: 0
+  - name: DoorHole
+    uniqueID: 102276677
+    locked: 0
   - name: Portrait
     uniqueID: 181671801
     locked: 0

@@ -8,6 +8,7 @@ public class GameMgr : MonoBehaviour
 {
     public static GameMgr I;
     public float moneyAmount;
+    public float randomVal;
     public bool isRed;
     public bool isGrey;
     public bool isPass;
@@ -33,6 +34,11 @@ public class GameMgr : MonoBehaviour
         I = this;
     }
 
+    private void Start()
+    {
+        randomVal = Random.Range(0, 2);    
+    }
+
     private void Update()
     {
         if (ChangeEvents.isportraitRed && isRed || ChangeEvents.isportraitGrey && isGrey)
@@ -44,8 +50,7 @@ public class GameMgr : MonoBehaviour
             isPass = false;
         }
         moneyAmount = Mathf.Clamp(moneyAmount, 0, 100);
-        moneyText.text = moneyAmount.ToString("F0");
-        float randomVal = Random.Range(0, 1);
+        moneyText.text = moneyAmount.ToString("F0");        
         if (randomVal == 0)
         {
             isRed = true;

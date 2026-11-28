@@ -1,17 +1,22 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameMgr : MonoBehaviour
 {
     public static GameMgr I;
+    public float moneyAmount;
     public bool isRed;
     public bool isGrey;
     public bool isPass;
     public bool BackButtonPressed;
     public bool isInside;
     public bool isOutside;
+    public bool EatFinish;
+    public bool CheckingFinish;
+    public TextMeshProUGUI moneyText;
     public ChangeEvents ChangeEvents;
     private State _state;
 
@@ -38,6 +43,8 @@ public class GameMgr : MonoBehaviour
         {
             isPass = false;
         }
+       moneyAmount = Mathf.Clamp(moneyAmount, 0, 100);
+        moneyText.text = moneyAmount.ToString("F0");
     }
     public void ChangeState(State state)
     {

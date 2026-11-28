@@ -53,6 +53,7 @@ public class ChangeEvents : MonoBehaviour
     }
     public void DoorOpen()
     {
+        GameMgr.I.CheckingFinish = true;
         if (GameMgr.I.isPass)
         {
             Debug.Log("Survive");

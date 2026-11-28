@@ -35,16 +35,27 @@ public class GameMgr : MonoBehaviour
 
     private void Update()
     {
-       if(ChangeEvents.isportraitRed && isRed || ChangeEvents.isportraitGrey && isGrey)
+        if (ChangeEvents.isportraitRed && isRed || ChangeEvents.isportraitGrey && isGrey)
         {
             isPass = true;
         }
-       else
+        else
         {
             isPass = false;
         }
-       moneyAmount = Mathf.Clamp(moneyAmount, 0, 100);
+        moneyAmount = Mathf.Clamp(moneyAmount, 0, 100);
         moneyText.text = moneyAmount.ToString("F0");
+        float randomVal = Random.Range(0, 1);
+        if (randomVal == 0)
+        {
+            isRed = true;
+            isGrey = false;
+        }
+        else
+        {
+            isRed = false;
+            isGrey = true;
+        }
     }
     public void ChangeState(State state)
     {

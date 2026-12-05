@@ -11,7 +11,6 @@ public class DayIndicatorMover : MonoBehaviour
 
     [Header("DOTween 설정")]
     [SerializeField] private float moveDuration = 0.4f;
-    [SerializeField] private Ease moveEase = Ease.OutSine;
 
     private Tween moveTween;
 
@@ -44,7 +43,7 @@ public class DayIndicatorMover : MonoBehaviour
         Vector2 targetPos = dayAnchors[dayIndex].anchoredPosition;
         moveTween = targetIndicator
             .DOAnchorPos(targetPos, moveDuration)
-            .SetEase(moveEase)
+            .SetEase(Ease.InOutSine)
             .SetLink(gameObject); // 오브젝트 파괴 시 트윈 자동 정리
     }
 

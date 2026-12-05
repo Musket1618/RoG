@@ -1,6 +1,8 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class CalendarManager : MonoBehaviour
 {
@@ -10,6 +12,8 @@ public class CalendarManager : MonoBehaviour
     [SerializeField] private int totalDays = 0;   // 누적 일수 (0일차부터 시작 시 0, 1일차부터 시작 시 1로 조정)
     [SerializeField] private int dayOfWeek = 0;   // 0: 월, 1: 화, 2: 수, 3: 목, 4: 금, 5: 토, 6: 일
     [SerializeField] private int weeks = 1;       // 누적 주차 (0주차 또는 1주차 기준)
+    [SerializeField] private Button nextDayButton;
+    [SerializeField] private TMP_Text calendarText;
 
     // 외부에서 읽기 쉬운 프로퍼티
     public int Days => totalDays;
@@ -39,19 +43,28 @@ public class CalendarManager : MonoBehaviour
     /// </summary>
     public void SkipToNextDayAndRestartLevel()
     {
-        if (GameMgr.I.EatFinish)
-        {
+        if (GameMgr.I.CheckingFinish)
+        {        
+            RefreshUI();
             totalDays += 1;
             RecalculateCalendar();
 
             GameMgr.I.ResetDay();
         }
     }
+ 
+    private void RefreshUI()
+    {
+        if (CalendarManager.Instance == null || calendarText == null) return;
+
+        var cal = CalendarManager.Instance;
+        calendarText.text = $"Week {cal.Weeks}";
+    }
 
     private void RecalculateCalendar()
     {
         // 7일마다 주가 증가 (예: 0~6일 -> 0주, 7~13일 -> 1주)
-        weeks = totalDays / 7;
+        weeks = 1 + (totalDays / 7);
 
         // 0~6 범위로 요일 순환
         dayOfWeek = totalDays % 7;

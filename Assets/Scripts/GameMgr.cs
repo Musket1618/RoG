@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -19,6 +20,8 @@ public class GameMgr : MonoBehaviour
     public bool CheckingFinish;
     public TextMeshProUGUI moneyText;
     public ChangeEvents ChangeEvents;
+    public Sequences Sequences;
+    public DayIndicatorMover DayIndicatorMover;
     private State _state;
 
 
@@ -26,17 +29,22 @@ public class GameMgr : MonoBehaviour
     {
         Inside,
         Outside,
+        DayStart,
+        Lunch,
+        Event,
+        Sleep,
     }
 
     // Start is called before the first frame update
     private void Awake()
     {
         I = this;
+        DOTween.SetTweensCapacity(10000, 1000);
     }
 
     private void Start()
     {
-        randomVal = Random.Range(0, 2);    
+        Sequences.CalenderShow();
     }
 
     private void Update()
@@ -62,7 +70,13 @@ public class GameMgr : MonoBehaviour
             isGrey = true;
         }
     }
-    public void ChangeState(State state)
+
+    public void ResetDay()
+    {
+        Sequences.CalenderShow();
+    }
+
+    public void ChangePositionState(State state)
     {
         _state = state;
         switch (_state)
@@ -74,6 +88,26 @@ public class GameMgr : MonoBehaviour
             case State.Outside:
                 isInside = false;
                 isOutside = true;
+                break;
+        }
+    }
+
+    public void ChangeState(State state)
+    {
+        _state = state;
+        switch (_state)
+        {
+            case State.DayStart:
+                randomVal = Random.Range(0, 2);
+                break;
+            case State.Lunch:
+                
+                break;
+            case State.Event:
+                
+                break;
+            case State.Sleep:
+                
                 break;
         }
     }

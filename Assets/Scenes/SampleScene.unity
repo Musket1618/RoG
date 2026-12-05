@@ -2382,9 +2382,9 @@ MonoBehaviour:
   isportraitRed: 1
   isPortraitGreen: 0
   redPortrait: {fileID: 696175686}
-  greenPortrait: {fileID: 0}
+  greenPortrait: {fileID: 594307984}
   redSoldier: {fileID: 248512317}
-  greenSoldier: {fileID: 0}
+  greenSoldier: {fileID: 807024269}
   Outside: {fileID: 1315964666}
   Inside: {fileID: 177205873}
   OutsideUI: {fileID: 156447920}

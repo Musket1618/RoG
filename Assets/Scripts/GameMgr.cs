@@ -21,7 +21,6 @@ public class GameMgr : MonoBehaviour
     public TextMeshProUGUI moneyText;
     public ChangeEvents ChangeEvents;
     public Sequences Sequences;
-    public DayIndicatorMover DayIndicatorMover;
     private State _state;
 
 

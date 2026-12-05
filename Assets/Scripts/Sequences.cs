@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class Sequences : MonoBehaviour
 {
-    public DayIndicatorMover DayIndicatorMover;
     [SerializeField] private CanvasGroup DaysUI;
 
     public void CalenderShow()
@@ -31,11 +30,7 @@ public class Sequences : MonoBehaviour
             .Append(DaysUI.DOFade(1f, 0.5f).SetEase(Ease.InOutSine))
             .AppendCallback(() =>
             {
-                GameMgr.I.ChangeState(GameMgr.State.DayStart);
-                if (DayIndicatorMover != null)
-                {
-                    DayIndicatorMover.TargetIndicatorMove();
-                }
+                GameMgr.I.ChangeState(GameMgr.State.DayStart);              
             })
             .AppendInterval(2f)
             .Append(DaysUI.DOFade(0f, 0.5f).SetEase(Ease.InOutSine))

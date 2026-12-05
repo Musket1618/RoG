@@ -11,7 +11,7 @@ public class GameMgr : MonoBehaviour
     public float moneyAmount;
     public float randomVal;
     public bool isRed;
-    public bool isGrey;
+    public bool isGreen;
     public bool isPass;
     public bool BackButtonPressed;
     public bool isInside;
@@ -48,7 +48,7 @@ public class GameMgr : MonoBehaviour
 
     private void Update()
     {
-        if (ChangeEvents.isportraitRed && isRed || ChangeEvents.isportraitGrey && isGrey)
+        if (ChangeEvents.isportraitRed && isRed || ChangeEvents.isPortraitGreen && isGreen)
         {
             isPass = true;
         }
@@ -61,12 +61,12 @@ public class GameMgr : MonoBehaviour
         if (randomVal == 0)
         {
             isRed = true;
-            isGrey = false;
+            isGreen = false;
         }
         else
         {
             isRed = false;
-            isGrey = true;
+            isGreen = true;
         }
     }
 

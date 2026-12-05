@@ -5,11 +5,11 @@ using UnityEngine;
 public class ChangeEvents : MonoBehaviour
 {
     public bool isportraitRed;
-    public bool isportraitGrey;
+    public bool isPortraitGreen;
     public GameObject redPortrait;
-    public GameObject greyPortrait;
+    public GameObject greenPortrait;
     public GameObject redSoldier;
-    public GameObject greySoldier;
+    public GameObject greenSoldier;
     public GameObject Outside;
     public GameObject Inside;
     public GameObject OutsideUI;
@@ -40,16 +40,16 @@ public class ChangeEvents : MonoBehaviour
         if(isportraitRed)
         {
             redPortrait.SetActive(false);
-            greyPortrait.SetActive(true);
+            greenPortrait.SetActive(true);
             isportraitRed = false;
-            isportraitGrey = true;
+            isPortraitGreen = true;
         }
         else
         {
             redPortrait.SetActive(true);
-            greyPortrait.SetActive(false);
+            greenPortrait.SetActive(false);
             isportraitRed = true;
-            isportraitGrey = false;
+            isPortraitGreen = false;
         }
     }
     public void DoorOpen()
@@ -70,12 +70,12 @@ public class ChangeEvents : MonoBehaviour
         if (GameMgr.I.isRed)
         {
             redSoldier.SetActive(true);
-            greySoldier.SetActive(false);            
+            greenSoldier.SetActive(false);            
         }
         else
         {
             redSoldier.SetActive(false);
-            greySoldier.SetActive(true);
+            greenSoldier.SetActive(true);
         }
     }
     public void Back()
